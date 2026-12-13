@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories: Lontong Sayur 🍲</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Patrick Hand (handwritten casual), Fredoka (playful headers), Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['"Patrick Hand"', 'cursive'],
+            display: ['"Fredoka"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF9F5',
+            gridline: '#E4E2DA',
+            ink: '#1E293B',
+            warm: '#FFF3E0',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Latar Belakang Buku Kotak-Kotak (Grid Notebook) mirip desain Canva */
+    body {
+      background-color: #FAF9F5;
+      background-image: 
+        linear-gradient(to right, #E6E4DC 1px, transparent 1px),
+        linear-gradient(to bottom, #E6E4DC 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Transisi hangat di bagian akhir */
+    .heartwarming-zone {
+      background: linear-gradient(180deg, rgba(250,249,245,0) 0%, rgba(255,241,224,0.92) 15%, rgba(254,235,214,0.98) 100%);
+    }
+
+    /* Efek 3D Flip Card untuk Member */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Frame Oval Khas Screenshot Canva */
+    .oval-portrait {
+      border-radius: 50% / 44%;
+    }
+
+    /* Efek Selotip (Washi Tape) */
+    .washi-tape {
+      background: rgba(253, 224, 71, 0.72);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      backdrop-filter: blur(1px);
+    }
+    .washi-tape-blue {
+      background: rgba(147, 197, 253, 0.72);
+    }
+    .washi-tape-pink {
+      background: rgba(249, 168, 212, 0.72);
+    }
+    .washi-tape-green {
+      background: rgba(134, 239, 172, 0.72);
+    }
+
+    /* Animasi mengambang & getar */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Hujan Emoji Lontong Sayur */
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+    .falling-emoji {
+      position: fixed;
+      top: -50px;
+      z-index: 9999;
+      pointer-events: none;
+      user-select: none;
+      animation: fallDown linear forwards;
+    }
+
+    /* Animasi Gacha Spin */
+    @keyframes shakeSlot {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-1deg); }
+      40% { transform: translateX(6px) rotate(1deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeSlot 0.45s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+      border: 2px solid #FAF9F5;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- TOAST NOTIFICATION (Pengganti alert) -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div id="toast-content" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border-2 border-amber-400 font-hand text-xl tracking-wide flex items-center gap-2.5 max-w-[90vw] text-center">
+      <span>🍲</span>
+      <span id="toast-text">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- FLOATING ACTION CONTROLS (Soundtrack Nostalgia + Hujan Lontong) -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
+    <button onclick="triggerLontongRain(28)" title="Hujan Lontong Sayur!" class="group bg-amber-400 hover:bg-amber-500 active:scale-95 text-slate-900 font-display font-semibold px-4 py-2.5 rounded-full shadow-lg border-2 border-slate-900 flex items-center gap-2 transition-all cursor-pointer">
+      <span class="text-xl group-hover:rotate-12 transition-transform">🍲</span>
+      <span class="text-sm hidden sm:inline">Hujan Lontong!</span>
+    </button>
+
+    <button id="music-toggle-btn" onclick="toggleNostalgiaMusic()" class="bg-white hover:bg-slate-50 active:scale-95 text-slate-900 font-display font-semibold px-4 py-2.5 rounded-full shadow-lg border-2 border-slate-900 flex items-center gap-2 transition-all cursor-pointer">
+      <span id="music-icon" class="text-lg">🎵</span>
+      <span id="music-label" class="text-sm">Putar Backsound</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       1. PEMBUKA INTERAKTIF: RACIK LONTONG SAYUR SEMESTER 2
+       ========================================================= -->
+  <section id="intro-gate" class="min-h-screen flex flex-col justify-center items-center px-4 py-10 relative">
+    <!-- Header Pojok Kanan Atas mirip Canva -->
+    <div class="absolute top-4 right-5 font-hand text-slate-600 text-lg sm:text-xl flex items-center gap-1.5">
+      <span>Our Memories Lontong Sayur</span>
+      <span class="text-amber-600">✦</span>
+    </div>
+
+    <div class="max-w-3xl w-full bg-white/95 backdrop-blur-sm border-2 border-slate-900 rounded-3xl p-6 sm:p-10 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] relative">
+      <!-- Washi Tape Hiasan -->
+      <div class="washi-tape w-28 h-7 absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 rounded-sm"></div>
+
+      <div class="text-center mb-6">
+        <span class="inline-block bg-amber-100 text-amber-900 border border-amber-400 font-hand text-lg px-3.5 py-0.5 rounded-full mb-2">
+          📍 Warung Pagi Kampus • Sejak Semester 2
+        </span>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
+          Racik Dulu <span class="text-emerald-600 underline decoration-wavy decoration-amber-400">Lontong Sayurnya!</span>
+        </h1>
+        <p class="font-hand text-xl sm:text-2xl text-slate-600 mt-2">
+          Sebelum buka arsip aib & kenangan 6 sekawan, bantuin Farhan nyiapin sarapan legendaris dulu. Klik semua 5 bahan di bawah!
+        </p>
+      </div>
+
+      <!-- Visual Mangkuk SVG Interaktif -->
+      <div class="flex flex-col items-center justify-center my-4">
+        <div class="relative w-64 h-48 sm:w-72 sm:h-52 flex items-center justify-center">
+          <svg id="lontong-bowl-svg" viewBox="0 0 300 220" class="w-full h-full drop-shadow-md">
+            <!-- Uap hangat (muncul kalau semua bahan masuk) -->
+            <g id="bowl-steam" class="opacity-0 transition-opacity duration-700">
+              <path d="M110 45 Q100 30 112 18" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M150 40 Q140 22 152 10" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path d="M190 45 Q180 30 192 18" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Bagian Dalam Belakang Mangkuk -->
+            <ellipse cx="150" cy="112" rx="112" ry="34" fill="#F1F5F9" stroke="#1E293B" stroke-width="4"/>
+
+            <!-- BAHAN 2: Sayur Labu & Kuah Santan -->
+            <g id="ing-kuah" class="opacity-0 transition-all duration-500 scale-90 origin-center">
+              <ellipse cx="150" cy="116" rx="102" ry="27" fill="#FBBF24"/>
+              <ellipse cx="150" cy="118" rx="92" ry="22" fill="#F59E0B" opacity="0.55"/>
+              <!-- Potongan labu siam -->
+              <rect x="92" y="108" width="16" height="10" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="1.5" transform="rotate(-12 92 108)"/>
+              <rect x="186" y="110" width="16" height="10" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="1.5" transform="rotate(15 186 110)"/>
+              <rect x="135" y="122" width="15" height="9" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="1.5"/>
+            </g>
+
+            <!-- BAHAN 1: Potongan Lontong -->
+            <g id="ing-lontong" class="opacity-0 transition-all duration-500">
+              <ellipse cx="118" cy="108" rx="22" ry="13" fill="#ECFCCB" stroke="#3F6212" stroke-width="2.5"/>
+              <ellipse cx="118" cy="108" rx="16" ry="8" fill="#FFFFFF"/>
+              <ellipse cx="152" cy="103" rx="22" ry="13" fill="#ECFCCB" stroke="#3F6212" stroke-width="2.5"/>
+              <ellipse cx="152" cy="103" rx="16" ry="8" fill="#FFFFFF"/>
+              <ellipse cx="136" cy="118" rx="22" ry="13" fill="#ECFCCB" stroke="#3F6212" stroke-width="2.5"/>
+              <ellipse cx="136" cy="118" rx="16" ry="8" fill="#FFFFFF"/>
+            </g>
+
+            <!-- BAHAN 3: Telur Balado -->
+            <g id="ing-telur" class="opacity-0 transition-all duration-500">
+              <ellipse cx="184" cy="103" rx="20" ry="14" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5" transform="rotate(12 184 103)"/>
+              <ellipse cx="184" cy="103" rx="14" ry="9" fill="#FFFFFF" transform="rotate(12 184 103)"/>
+              <circle cx="185" cy="103" r="6" fill="#FACC15"/>
+            </g>
+
+            <!-- BAHAN 5: Sambal Pedas -->
+            <g id="ing-sambal" class="opacity-0 transition-all duration-500">
+              <path d="M158 117 Q168 106 178 117 Q183 125 168 126 Q154 125 158 117 Z" fill="#B91C1C" stroke="#450A0A" stroke-width="2"/>
+              <circle cx="166" cy="116" r="2" fill="#FCA5A5"/>
+            </g>
+
+            <!-- BAHAN 4: Kerupuk Udang / Putih -->
+            <g id="ing-kerupuk" class="opacity-0 transition-all duration-500">
+              <path d="M84 95 C72 75, 112 68, 118 92 C122 106, 94 112, 84 95 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+              <path d="M92 92 Q102 82 110 92" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M196 88 C206 68, 236 78, 224 98 C216 110, 190 102, 196 88 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+            </g>
+
+            <!-- Badan Mangkuk Ayam Jago / Keramik -->
+            <path d="M38 112 C38 176, 90 192, 150 192 C210 192, 262 176, 262 112 Q150 142 38 112 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+            <!-- List Merah Khas Mangkuk Warung -->
+            <path d="M46 126 Q150 153 254 126" stroke="#EF4444" stroke-width="4" fill="none"/>
+            <path d="M52 135 Q150 160 248 135" stroke="#16A34A" stroke-width="2.5" fill="none"/>
+            <!-- Kaki Mangkuk -->
+            <path d="M105 188 L112 204 L188 204 L195 188" fill="#E2E8F0" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+            <!-- Tulisan Kecil di Mangkuk -->
+            <text x="150" y="172" text-anchor="middle" font-family="'Patrick Hand', cursive" font-size="16" fill="#1E293B" font-weight="bold">SMT 2 LEGEND</text>
+          </svg>
+        </div>
+
+        <!-- Balon Komentar Candaan Saat Bahan Diklik -->
+        <div id="ingredient-bubble" class="min-h-[58px] flex items-center justify-center mt-1 px-4 py-2.5 bg-amber-50 border-2 border-dashed border-amber-400 rounded-2xl max-w-lg w-full text-center">
+          <p id="ingredient-quip" class="font-hand text-xl text-slate-700">
+            👆 Klik 5 tombol bahan di bawah ini untuk meracik mangkuk kenangan!
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 Tombol Bahan -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4">
+        <button id="btn-lontong" onclick="addIngredient('lontong')" class="ing-btn bg-lime-100 hover:bg-lime-200 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)]">
+          <span class="text-2xl">🍙</span>
+          <span class="font-display font-semibold text-sm text-slate-900">Lontong</span>
+        </button>
+
+        <button id="btn-kuah" onclick="addIngredient('kuah')" class="ing-btn bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)]">
+          <span class="text-2xl">🥥</span>
+          <span class="font-display font-semibold text-sm text-slate-900">Sayur Labu</span>
+        </button>
+
+        <button id="btn-telur" onclick="addIngredient('telur')" class="ing-btn bg-rose-100 hover:bg-rose-200 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)]">
+          <span class="text-2xl">🥚</span>
+          <span class="font-display font-semibold text-sm text-slate-900">Telur Balado</span>
+        </button>
+
+        <button id="btn-kerupuk" onclick="addIngredient('kerupuk')" class="ing-btn bg-yellow-100 hover:bg-yellow-200 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)]">
+          <span class="text-2xl">🍘</span>
+          <span class="font-display font-semibold text-sm text-slate-900">Kerupuk</span>
+        </button>
+
+        <button id="btn-sambal" onclick="addIngredient('sambal')" class="ing-btn col-span-2 sm:col-span-1 bg-red-100 hover:bg-red-200 border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)]">
+          <span class="text-2xl">🌶️</span>
+          <span class="font-display font-semibold text-sm text-slate-900">Sambal</span>
+        </button>
+      </div>
+
+      <!-- Tombol Utama Sajikan Kenangan -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="serve-btn" onclick="serveMemories()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-display font-bold text-lg border-2 border-slate-900 bg-slate-200 text-slate-400 cursor-not-allowed transition-all flex items-center justify-center gap-2">
+          <span id="serve-btn-icon">🔒</span>
+          <span id="serve-btn-text">Sajikan Kenangan! (0/5 Bahan)</span>
+        </button>
+        <button onclick="serveMemories(true)" class="text-sm font-hand text-slate-500 hover:text-slate-800 underline cursor-pointer">
+          Skip langsung masuk ke arsip →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       KONTEN UTAMA SCRAPBOOK (Terbuka / Langsung Bisa Di-scroll)
+       ========================================================= -->
+  <main id="scrapbook-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-24">
+
+    <!-- NAVBAR STICKY RINGKAS -->
+    <nav class="sticky top-3 z-40 bg-white/90 backdrop-blur-md border-2 border-slate-900 rounded-2xl px-4 py-2.5 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex flex-wrap items-center justify-between gap-2">
+      <a href="#intro-gate" class="font-display font-bold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
+        <span>🍲</span>
+        <span>Lontong Sayur <span class="text-xs font-hand bg-amber-200 px-2 py-0.5 rounded-full border border-slate-900">Est. Smt 2</span></span>
+      </a>
+      <div class="flex items-center gap-1.5 sm:gap-3 text-sm font-display font-semibold overflow-x-auto">
+        <a href="#member-section" class="px-3 py-1.5 rounded-xl hover:bg-emerald-100 text-slate-700 hover:text-slate-900 transition">6 Member</a>
+        <a href="#gacha-section" class="px-3 py-1.5 rounded-xl hover:bg-amber-100 text-slate-700 hover:text-slate-900 transition">Gacha Aib</a>
+        <a href="#quiz-section" class="px-3 py-1.5 rounded-xl hover:bg-sky-100 text-slate-700 hover:text-slate-900 transition">Kuis Sirkel</a>
+        <a href="#kangen-section" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 transition">Buka Saat Kangen 💌</a>
+      </div>
+    </nav>
+
+    <!-- ASAL-USUL NAMA GENG BANNER -->
+    <section class="relative bg-white border-2 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)]">
+      <div class="washi-tape-green w-24 h-6 absolute -top-3 left-8 -rotate-3 rounded-sm"></div>
+      <div class="washi-tape-pink w-24 h-6 absolute -top-3 right-8 rotate-3 rounded-sm"></div>
+
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-amber-100 border-2 border-slate-900 rounded-3xl flex flex-col items-center justify-center rotate-[-3deg] shadow-md">
+          <span class="text-5xl">🍲</span>
+          <span class="font-hand text-xs font-bold mt-1 text-amber-900">IG Story 07.15</span>
+        </div>
+        <div class="text-center md:text-left space-y-2">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+            Kenapa Sih Namanya <span class="text-amber-600">"Lontong Sayur"</span>?
+          </h2>
+          <p class="font-hand text-xl sm:text-2xl text-slate-700 leading-relaxed">
+            Berawal dari pertemuan di <span class="bg-yellow-200 px-1.5 rounded font-bold">Semester 2</span>, di mana si bontot <span class="font-bold text-teal-700">Farhan (Kentung)</span> tiap pagi konsisten banget upload story sarapan <strong>Lontong Sayur</strong>. Lama-lama bukan cuma jadi menu sarapan, tapi jadi simbol tongkrongan 6 kepala dengan isi otak beda-beda yang tetap nyatu dalam satu kuah santan hangat!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. BAGIAN "MEMBER KECE KITA" (6 KARTU OVAL + FLIP)
+         ========================================================= -->
+    <section id="member-section" class="space-y-8">
+      <div class="text-center space-y-2">
+        <div class="inline-block relative">
+          <h2 class="font-hand font-bold text-4xl sm:text-6xl tracking-wider text-slate-900 uppercase">
+            MEMBER <span class="relative inline-block px-2">KECE
+              <!-- Lingkaran Coretan Kuning ala Canva -->
+              <svg class="absolute -inset-2 w-[115%] h-[125%] text-amber-400 pointer-events-none" viewBox="0 0 140 65" fill="none">
+                <ellipse cx="70" cy="32" rx="64" ry="24" stroke="currentColor" stroke-width="3.5" transform="rotate(-4 70 32)"/>
+                <ellipse cx="72" cy="34" rx="60" ry="21" stroke="currentColor" stroke-width="2" transform="rotate(2 72 34)"/>
+              </svg>
+            </span> KITA
+          </h2>
+        </div>
+        <p class="font-hand text-xl sm:text-2xl text-slate-600">
+          Klik tombol <span class="font-bold text-slate-900">"🔄 Balik Kartu"</span> di tiap member buat bongkar aib & fakta rahasianya!
+        </p>
+      </div>
+
+      <!-- Grid 6 Member (Urutan Kiri ke Kanan: Fajar, Yuda, Radit, Hamdan, Aris, Farhan) -->
+      <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Kartu akan di-render lewat JavaScript agar interaktif dan bersih -->
+      </div>
+
+      <!-- Catatan Pengembang untuk Ganti Foto Asli -->
+      <div class="bg-slate-100/90 border border-dashed border-slate-400 rounded-2xl p-4 text-center max-w-2xl mx-auto">
+        <p class="font-sans text-xs sm:text-sm text-slate-600">
+          💡 <strong>Catatan Foto Asli:</strong> Avatar ilustrasi di atas sudah disiapkan dengan fallback otomatis. Kalau kamu simpan file HTML ini satu folder dengan foto asli kalian (<code class="bg-white px-1.5 py-0.5 rounded border">fajar.jpg</code>, <code class="bg-white px-1.5 py-0.5 rounded border">yuda.jpg</code>, <code class="bg-white px-1.5 py-0.5 rounded border">radit.jpg</code>, <code class="bg-white px-1.5 py-0.5 rounded border">hamdan.jpg</code>, <code class="bg-white px-1.5 py-0.5 rounded border">aris.jpg</code>, <code class="bg-white px-1.5 py-0.5 rounded border">farhan.jpg</code>), foto asli akan otomatis tampil di dalam frame oval!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MESIN GACHA MOMEN & INSIDE JOKES ("PUTAR NASIB SIRKEL")
+         ========================================================= -->
+    <section id="gacha-section" class="relative bg-amber-50/95 border-2 border-slate-900 rounded-3xl p-6 sm:p-10 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]">
+      <div class="washi-tape w-32 h-7 absolute -top-3.5 left-10 rotate-2 rounded-sm"></div>
+
+      <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+        <span class="inline-block bg-slate-900 text-amber-300 font-display text-xs uppercase tracking-widest px-3.5 py-1 rounded-full">
+          🎰 Random Memory Generator
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+          Mesin Gacha "Putar Nasib Sirkel"
+        </h2>
+        <p class="font-hand text-xl sm:text-2xl text-slate-600">
+          Pencet tuasnya untuk memanggil ulang kejadian random, inside jokes, dan momen tak terlupakan dari Semester 2!
+        </p>
+      </div>
+
+      <!-- Layar Mesin Gacha -->
+      <div class="max-w-2xl mx-auto">
+        <div id="gacha-display" class="bg-white border-4 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-inner relative overflow-hidden min-h-[240px] flex flex-col justify-between transition-all">
+          <div class="flex items-center justify-between border-b-2 border-dashed border-slate-200 pb-3 mb-4">
+            <span id="gacha-tag" class="bg-emerald-100 text-emerald-900 border border-emerald-400 font-display font-semibold text-xs px-3 py-1 rounded-full">
+              ✨ SIAP DIPUTAR
+            </span>
+            <span id="gacha-code" class="font-hand text-lg text-slate-400">#MEMORI-00</span>
+          </div>
+
+          <div class="my-auto text-center space-y-3 py-2">
+            <div id="gacha-emoji" class="text-5xl sm:text-6xl transition-transform duration-300">🎲</div>
+            <h3 id="gacha-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+              Penasaran Momen Apa yang Keluar?
+            </h3>
+            <p id="gacha-desc" class="font-hand text-xl sm:text-2xl text-slate-600 leading-snug">
+              Tekan tombol kuning di bawah buat gacha arsip kelakuan Fajar, Yuda, Radit, Hamdan, Aris, atau Farhan!
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span id="gacha-actor" class="font-hand text-lg text-slate-500">Tokoh Utama: Semua Member</span>
+            <button id="copy-gacha-btn" onclick="copyCurrentGacha()" class="hidden text-xs font-display font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl border border-slate-300 cursor-pointer transition">
+              📋 Salin Momen Ini
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Tuas Gacha -->
+        <div class="mt-6 flex justify-center">
+          <button id="spin-gacha-btn" onclick="spinGacha()" class="group bg-amber-400 hover:bg-amber-500 active:translate-y-1 text-slate-900 font-display font-bold text-xl px-8 py-4 rounded-2xl border-2 border-slate-900 shadow-[5px_5px_0px_0px_rgba(30,41,59,1)] transition-all flex items-center gap-3 cursor-pointer">
+            <span class="text-2xl group-hover:rotate-180 transition-transform duration-500">🎰</span>
+            <span>Putar Nasib Sirkel!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. KUIS MINI: "SEBERAPA KENAL KAMU SAMA LONTONG SAYUR?"
+         ========================================================= -->
+    <section id="quiz-section" class="bg-white border-2 border-slate-900 rounded-3xl p-6 sm:p-10 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] relative">
+      <div class="washi-tape-blue w-28 h-7 absolute -top-3.5 right-12 -rotate-2 rounded-sm"></div>
+
+      <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+        <span class="inline-block bg-sky-100 text-sky-900 border border-sky-400 font-display font-semibold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full">
+          🧠 Ujian Komprehensif Semester 2
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+          Seberapa Kenal Kamu Sama Lontong Sayur?
+        </h2>
+        <p class="font-hand text-xl sm:text-2xl text-slate-600">
+          Jawab 5 pertanyaan receh ini buat buktiin kamu member asli bukan penyusup!
+        </p>
+      </div>
+
+      <div id="quiz-container" class="max-w-2xl mx-auto">
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-sm font-display font-semibold text-slate-600 mb-2">
+          <span id="quiz-progress-text">Pertanyaan 1 dari 5</span>
+          <span id="quiz-score-badge" class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300">Skor: 0</span>
+        </div>
+        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-300 mb-6">
+          <div id="quiz-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+
+        <!-- Card Soal -->
+        <div id="quiz-question-box" class="bg-slate-50 border-2 border-slate-900 rounded-2xl p-6 space-y-5">
+          <h3 id="quiz-question" class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+            Memuat pertanyaan...
+          </h3>
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Opsi Jawaban di-render via JS -->
+          </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl border-2 font-hand text-xl"></div>
+        </div>
+
+        <!-- Layar Hasil Akhir Kuis -->
+        <div id="quiz-result-box" class="hidden bg-amber-50 border-2 border-slate-900 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+          <div id="quiz-result-emoji" class="text-6xl">🏆</div>
+          <div class="inline-block bg-slate-900 text-amber-300 font-display text-sm px-4 py-1 rounded-full" id="quiz-result-rank">
+            GELAR SIRKEL
+          </div>
+          <h3 id="quiz-result-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+            Skor Kamu: 5/5!
+          </h3>
+          <p id="quiz-result-desc" class="font-hand text-xl sm:text-2xl text-slate-700 max-w-lg mx-auto">
+            Keterangan hasil kuis...
+          </p>
+          <button onclick="resetQuiz()" class="mt-2 bg-white hover:bg-slate-100 text-slate-900 font-display font-semibold px-6 py-2.5 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(30,41,59,1)] cursor-pointer transition">
+            🔄 Ulangi Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. THE HEARTWARMING TWIST: AMPLOP BUKA SAAT KANGEN & GUESTBOOK
+         ========================================================= -->
+    <section id="kangen-section" class="heartwarming-zone rounded-3xl p-6 sm:p-10 border-2 border-amber-300/80 space-y-14">
+      
+      <!-- Transisi Emosional -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="inline-block bg-rose-100 text-rose-900 border border-rose-300 font-hand text-xl px-4 py-1 rounded-full">
+          💌 Dari Ketawa Bareng, Sampai Tumbuh Bareng
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-slate-900 leading-tight">
+          Amplop "Buka Saat Kangen"
+        </h2>
+        <p class="font-hand text-xl sm:text-2xl text-slate-700 leading-relaxed">
+          Dari yang awalnya cuma ketemu di Semester 2, sibuk nyatet PPT bareng, nebeng mobil Kapten Hamdan, sampai sekarang masing-masing mulai punya kesibukan dan jalan baru—termasuk Aris yang melangkah ke jalan barunya dan kita semua yang lagi ngejar target masing-masing. Klik amplop di bawah kalau suatu hari nanti kalian kangen momen ini.
+        </p>
+      </div>
+
+      <!-- 4 Amplop Interaktif -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <!-- Amplop 1 -->
+        <button onclick="openEnvelope(0)" class="group text-left bg-white hover:bg-amber-50 border-2 border-slate-900 rounded-2xl p-6 shadow-[5px_5px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Amplop #01</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-emerald-700 transition">
+                Buka saat lagi capek kuliah / tugas numpuk
+              </h3>
+              <p class="font-hand text-lg text-slate-500">Klik untuk buka surat penyemangat →</p>
+            </div>
+            <span class="text-4xl group-hover:scale-110 group-hover:rotate-6 transition-transform">✉️</span>
+          </div>
+        </button>
+
+        <!-- Amplop 2 -->
+        <button onclick="openEnvelope(1)" class="group text-left bg-white hover:bg-sky-50 border-2 border-slate-900 rounded-2xl p-6 shadow-[5px_5px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">Amplop #02</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-sky-700 transition">
+                Buka saat kangen nongkrong & naik mobil Kapten Hamdan
+              </h3>
+              <p class="font-hand text-lg text-slate-500">Klik untuk buka surat kenangan jalan →</p>
+            </div>
+            <span class="text-4xl group-hover:scale-110 group-hover:-rotate-6 transition-transform">🚗</span>
+          </div>
+        </button>
+
+        <!-- Amplop 3 -->
+        <button onclick="openEnvelope(2)" class="group text-left bg-white hover:bg-rose-50 border-2 border-slate-900 rounded-2xl p-6 shadow-[5px_5px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">Amplop #03</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-rose-700 transition">
+                Buka saat kangen ketawa bareng walau beda jalan
+              </h3>
+              <p class="font-hand text-lg text-slate-500">Klik untuk buka pesan hangat buat kita ber-6 →</p>
+            </div>
+            <span class="text-4xl group-hover:scale-110 group-hover:rotate-6 transition-transform">🤍</span>
+          </div>
+        </button>
+
+        <!-- Amplop 4 -->
+        <button onclick="openEnvelope(3)" class="group text-left bg-white hover:bg-amber-50 border-2 border-slate-900 rounded-2xl p-6 shadow-[5px_5px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="text-xs font-display font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Amplop #04</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-amber-700 transition">
+                Buka tiap pagi pas lihat Lontong Sayur
+              </h3>
+              <p class="font-hand text-lg text-slate-500">Klik untuk buka sumpah sarapan sirkel →</p>
+            </div>
+            <span class="text-4xl group-hover:scale-110 group-hover:-rotate-6 transition-transform">🍲</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- DINDING PESAN / GUESTBOOK INTERAKTIF (Sticky Notes) -->
+      <div class="bg-white/95 border-2 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] max-w-5xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-dashed border-slate-200 pb-4">
+          <div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 flex items-center gap-2">
+              <span>📌</span>
+              <span>Papan Sticky Notes Kenangan</span>
+            </h3>
+            <p class="font-hand text-xl text-slate-600">
+              Tinggalkan pesan, doa, atau ledekan terakhir biar nempel terus di sini!
+            </p>
+          </div>
+        </div>
+
+        <!-- Form Tambah Sticky Note -->
+        <form onsubmit="addStickyNote(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-300">
+          <div class="sm:col-span-3">
+            <label for="note-author" class="block text-xs font-display font-bold text-slate-600 mb-1">Dari Siapa?</label>
+            <select id="note-author" class="w-full bg-white border-2 border-slate-900 rounded-xl px-3 py-2.5 font-display font-semibold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="Fajar (Common Ancestor)">Fajar (Common Ancestor)</option>
+              <option value="Yuda (Bioditversity)">Yuda (Bioditversity)</option>
+              <option value="Radit (Vokalis Zpick Me)">Radit (Vokalis Zpick Me)</option>
+              <option value="Hamdan (Supir Pribadi)">Hamdan (Supir Pribadi)</option>
+              <option value="Aris (Pembully Handal)">Aris (Pembully Handal)</option>
+              <option value="Farhan (Kentung)">Farhan (Kentung)</option>
+              <option value="Teman Kampus">Teman Kampus / Tamu</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-6">
+            <label for="note-message" class="block text-xs font-display font-bold text-slate-600 mb-1">Pesan / Harapan / Candaan</label>
+            <input id="note-message" type="text" required maxlength="180" placeholder="Tulis pesan buat anak-anak Lontong Sayur..." class="w-full bg-white border-2 border-slate-900 rounded-xl px-3.5 py-2.5 font-sans text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div class="sm:col-span-3 flex items-end">
+            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-display font-bold text-sm py-2.5 px-4 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(30,41,59,1)] transition cursor-pointer">
+              📌 Tempel Pesan!
+            </button>
+          </div>
+        </form>
+
+        <!-- Daftar Sticky Notes -->
+        <div id="sticky-notes-board" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+          <!-- Sticky notes di-render via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Footer Penutup -->
+      <footer class="text-center pt-6 pb-8 space-y-2">
+        <p class="font-display font-bold text-xl text-slate-800">
+          Our Memories: Lontong Sayur 🍲
+        </p>
+        <p class="font-hand text-xl text-slate-600">
+          Fajar • Yuda • Radit • Hamdan • Aris • Farhan — Bertemu sejak Semester 2, tetap satu meja selamanya.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL SURAT AMPLOP (Buka Saat Kangen)
+       ========================================================= -->
+  <div id="envelope-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-[#FFFDF7] border-4 border-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[10px_10px_0px_0px_rgba(30,41,59,1)] relative animate-pop">
+      <div class="washi-tape-pink w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 rotate-1 rounded-sm"></div>
+      
+      <div class="flex items-center justify-between mb-4">
+        <span id="modal-env-badge" class="bg-amber-100 text-amber-900 border border-amber-400 font-display font-bold text-xs px-3 py-1 rounded-full">
+          SURAT RAHASIA
+        </span>
+        <button onclick="closeEnvelopeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-900 font-bold border-2 border-slate-900 flex items-center justify-center cursor-pointer transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="text-center mb-4">
+        <div id="modal-env-emoji" class="text-5xl mb-2">💌</div>
+        <h3 id="modal-env-title" class="font-display font-bold text-2xl text-slate-900">
+          Judul Surat
+        </h3>
+      </div>
+
+      <div class="bg-white border-2 border-dashed border-amber-300 rounded-2xl p-5 my-4">
+        <p id="modal-env-body" class="font-hand text-xl sm:text-2xl text-slate-700 leading-relaxed whitespace-pre-line">
+          Isi surat...
+        </p>
+      </div>
+
+      <div class="flex justify-between items-center pt-2">
+        <span id="modal-env-sign" class="font-hand text-lg text-slate-500">— Dari Lontong Sayur</span>
+        <button onclick="closeEnvelopeModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-display font-semibold text-sm px-5 py-2.5 rounded-xl cursor-pointer transition">
+          Simpan di Hati ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIF LENGKAP
+       ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       1. DATA 6 MEMBER (Urutan Kiri ke Kanan: Fajar, Yuda, Radit, Hamdan, Aris, Farhan)
+       ----------------------------------------------------------- */
+    const membersData = [
+      {
+        id: 'fajar',
+        name: 'Fajar',
+        photoFile: 'fajar.jpg',
+        nickname: 'common ancestor',
+        borderColor: '#16A34A', // Hijau
+        bgBadge: 'bg-emerald-100 text-emerald-900 border-emerald-400',
+        desc: 'Bahlil versi notulen. Tipe yang catatannya penuh sampai PPT pun dicatet, tapi mood-nya langsung naik cuma gara-gara donat.',
+        secretTitle: 'Arsip Rahasia Fajar 📜',
+        secretFact: 'Buku catatannya lebih lengkap daripada silabus dosen. Kalau Fajar lagi badmood karena tugas numpuk, cukup sodorin 1 donat gula—langsung reset pabrik jadi ceria lagi!',
+        actionEmoji: '🍩',
+        actionLabel: 'Lempar Donat',
+        actionResponse: '🍩 Nyam! Mood Fajar langsung naik 1000%! Siap nyatet PPT slide 1 sampai 99!'
+      },
+      {
+        id: 'yuda',
+        name: 'Yuda',
+        photoFile: 'yuda.jpg',
+        nickname: 'Bioditversity',
+        borderColor: '#EA580C', // Oranye
+        bgBadge: 'bg-orange-100 text-orange-900 border-orange-400',
+        desc: 'Ahli taksonomi sirkel yang hapal semua spesies tugas dan drama kampus, paling gercep kalau urusan eksplorasi bareng, asal logistik aman.',
+        secretTitle: 'Arsip Rahasia Yuda 🌿',
+        secretFact: 'Punya radar alami mendeteksi tempat nongkrong baru dan promo makanan. Bisa mengklasifikasikan dosen killer hanya dari cara melangkah masuk kelas!',
+        actionEmoji: '🎒',
+        actionLabel: 'Ajak Eksplor',
+        actionResponse: '🧭 Yuda: "Gas! Shareloc sekarang, pastiin di sana ada tempat makan ya!"'
+      },
+      {
+        id: 'radit',
+        name: 'Radit',
+        photoFile: 'radit.jpg',
+        nickname: 'vokalis Zpick me',
+        borderColor: '#64748B', // Abu-abu / Slate
+        bgBadge: 'bg-slate-200 text-slate-900 border-slate-400',
+        desc: 'Komika berdarah "tima", hafal semua lirik Dewa, tukang pick me, dan penggemar garis keras Siomay Alhur.',
+        secretTitle: 'Arsip Rahasia Radit 🎤',
+        secretFact: 'Bisa nyambungin obrolan seserius apa pun jadi lirik lagu Dewa 19 atau bahan stand-up. Kalau ditanya mau makan apa, 99% jawabannya pasti Siomay Alhur!',
+        actionEmoji: '🥟',
+        actionLabel: 'Traktir Siomay Alhur',
+        actionResponse: '🎤 Radit langsung nyanyi Kangen-nya Dewa 19 sambil ngunyah Siomay Alhur bumbu kacang!'
+      },
+      {
+        id: 'hamdan',
+        name: 'Hamdan',
+        photoFile: 'hamdan.jpg',
+        nickname: 'supir pribadi',
+        borderColor: '#2563EB', // Biru
+        bgBadge: 'bg-blue-100 text-blue-900 border-blue-400',
+        desc: 'Bintang sirkel dari Bandung. Dia adalah satu-satunya \'kapten\' di grup kita, yang pegang kunci mobil dan juga kunci hati. Status: Abang Nomor 1 + Sopir Pribadi gratis!',
+        secretTitle: 'Arsip Rahasia Hamdan 🚘',
+        secretFact: 'Pahlawan tanpa tanda jasa tiap kali sirkel mau pergi jauh. AC mobil selalu adem, playlist selalu aman, walau penumpangnya di belakang pada tidur atau berisik sendiri!',
+        actionEmoji: '⛽',
+        actionLabel: 'Patungan Bensin',
+        actionResponse: '🚘 Kapten Hamdan: "Siap meluncur! Sabuk pengaman pasang, tujuan berikutnya kulineran!"'
+      },
+      {
+        id: 'aris',
+        name: 'Aris',
+        photoFile: 'aris.jpg',
+        nickname: 'pembully handal',
+        borderColor: '#DC2626', // Merah
+        bgBadge: 'bg-rose-100 text-rose-900 border-rose-400',
+        desc: 'Si Abang Jawa, tukang bully favorit yang paling concern. Kalau di jalan dia navigator sat-set. Kalau soal asmara, dia adalah bank sentralnya simpenan. Anak kedua, kayak abang kedua juga wkwkwk.',
+        secretTitle: 'Arsip Rahasia Aris 🧭',
+        secretFact: 'Mulutnya pedes kayak sambal lontong sayur, tapi aslinya paling perhatian dan paling bisa diandelin kalau ada yang butuh bantuan atau tempat curhat rahasia!',
+        actionEmoji: '🗺️',
+        actionLabel: 'Minta Navigasi',
+        actionResponse: '🧭 Aris: "Belok kiri 50 meter lagi! Eh btw cerita asmara lu gimana kelanjutannya?"'
+      },
+      {
+        id: 'farhan',
+        name: 'Farhan',
+        photoFile: 'farhan.jpg',
+        nickname: 'kentung',
+        borderColor: '#10B981', // Hijau Toska + Peace Doodle
+        bgBadge: 'bg-teal-100 text-teal-900 border-teal-400',
+        hasPeaceDoodle: true,
+        desc: 'Si bontot yang care banget, sekretaris sirkel kita, yang perutnya adalah bukti nyata kebahagiaan karena semua makanan dia makan habis. Pencetus nama geng gara-gara tiap pagi upload story lontong sayur sejak semester 2!',
+        secretTitle: 'Arsip Rahasia Farhan 🍲',
+        secretFact: 'Tidak pernah menyisakan sebutir nasi pun di piring—definisi bersyukur sesungguhnya. Berkat story pagi Lontong Sayur-nya di Semester 2, lahirlah identitas legendaris grup ini!',
+        actionEmoji: '🍲',
+        actionLabel: 'Kirim Lontong Sayur',
+        actionResponse: '✌️ Farhan langsung foto mangkuknya buat update IG Story pagi ini: "Bismillah Lontong Sayur!"'
+      }
+    ];
+
+    /* Generator Avatar SVG Ekspresif (Fallback otomatis jika foto asli belum ditaruh) */
+    function getCustomAvatarSVG(id) {
+      const avatars = {
+        fajar: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-slate-200">
+            <rect width="160" height="180" fill="#E2E8F0"/>
+            <!-- Baju Kotak-Kotak ala Foto -->
+            <path d="M25 180 C25 135, 135 135, 135 180 Z" fill="#334155"/>
+            <path d="M55 138 L55 180 M80 135 L80 180 M105 138 L105 180 M35 158 L125 158" stroke="#CBD5E1" stroke-width="3" opacity="0.6"/>
+            <!-- Leher & Kepala -->
+            <rect x="68" y="108" width="24" height="28" rx="8" fill="#E0AC69"/>
+            <ellipse cx="80" cy="82" rx="30" ry="36" fill="#F1C27D"/>
+            <!-- Rambut -->
+            <path d="M50 76 C50 42, 110 42, 110 76 C105 56, 55 56, 50 76 Z" fill="#1E293B"/>
+            <!-- Mata & Ekspresi -->
+            <circle cx="69" cy="80" r="3.5" fill="#1E293B"/>
+            <circle cx="91" cy="80" r="3.5" fill="#1E293B"/>
+            <ellipse cx="80" cy="97" rx="5" ry="6" fill="#991B1B"/>
+            <!-- Buku Catatan Kecil -->
+            <rect x="98" y="138" width="26" height="32" rx="3" fill="#FEF08A" stroke="#1E293B" stroke-width="2" transform="rotate(10 98 138)"/>
+          </svg>`,
+        yuda: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-orange-200">
+            <!-- Tenda Oranye ala Foto -->
+            <path d="M0 180 L80 20 L160 180 Z" fill="#EA580C"/>
+            <path d="M20 180 L80 42 L140 180 Z" fill="#FB923C"/>
+            <!-- Kaos Gelap -->
+            <path d="M30 180 C30 132, 130 132, 130 180 Z" fill="#1E293B"/>
+            <rect x="69" y="106" width="22" height="26" rx="8" fill="#E0AC69"/>
+            <ellipse cx="80" cy="82" rx="31" ry="34" fill="#F1C27D"/>
+            <path d="M49 75 C52 44, 108 44, 111 75 C102 58, 58 58, 49 75 Z" fill="#0F172A"/>
+            <!-- Kacamata -->
+            <rect x="59" y="74" width="17" height="12" rx="3" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="84" y="74" width="17" height="12" rx="3" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="76" y1="79" x2="84" y2="79" stroke="#1E293B" stroke-width="2.5"/>
+            <path d="M68 96 Q80 105 92 96" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        radit: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-slate-800">
+            <rect width="160" height="180" fill="#1E293B"/>
+            <path d="M28 180 C28 134, 132 134, 132 180 Z" fill="#1D4ED8"/>
+            <rect x="69" y="106" width="22" height="26" rx="8" fill="#D99B66"/>
+            <ellipse cx="80" cy="82" rx="30" ry="35" fill="#E5B07E"/>
+            <path d="M48 78 C48 40, 112 40, 112 78 C104 56, 56 56, 48 78 Z" fill="#0F172A"/>
+            <circle cx="69" cy="80" r="3.5" fill="#1E293B"/>
+            <circle cx="91" cy="80" r="3.5" fill="#1E293B"/>
+            <path d="M70 96 Q80 103 90 96" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Mic Kecil -->
+            <circle cx="112" cy="134" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
+            <rect x="109" y="142" width="6" height="22" rx="2" fill="#475569"/>
+          </svg>`,
+        hamdan: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-sky-200">
+            <!-- Jendela Mobil -->
+            <rect width="160" height="180" fill="#BAE6FD"/>
+            <path d="M0 110 L160 95 L160 180 L0 180 Z" fill="#334155"/>
+            <path d="M30 180 C30 135, 130 135, 130 180 Z" fill="#38BDF8"/>
+            <!-- Seatbelt -->
+            <line x1="50" y1="138" x2="115" y2="180" stroke="#0F172A" stroke-width="8"/>
+            <rect x="69" y="106" width="22" height="26" rx="8" fill="#D99B66"/>
+            <ellipse cx="80" cy="82" rx="30" ry="35" fill="#E5B07E"/>
+            <!-- Rambut Keriting Khas -->
+            <path d="M48 78 C44 45, 116 45, 112 78 C105 60, 55 60, 48 78 Z" fill="#1E293B"/>
+            <circle cx="67" cy="81" r="3.5" fill="#1E293B"/>
+            <circle cx="89" cy="81" r="3.5" fill="#1E293B"/>
+            <path d="M68 96 Q78 102 88 96" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        aris: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-slate-900">
+            <rect width="160" height="180" fill="#1E293B"/>
+            <path d="M28 180 C28 134, 132 134, 132 180 Z" fill="#334155"/>
+            <line x1="108" y1="138" x2="45" y2="180" stroke="#94A3B8" stroke-width="8"/>
+            <rect x="69" y="106" width="22" height="26" rx="8" fill="#C68642"/>
+            <ellipse cx="80" cy="82" rx="30" ry="35" fill="#D99B66"/>
+            <path d="M49 76 C50 42, 110 42, 111 76 C102 57, 58 57, 49 76 Z" fill="#0F172A"/>
+            <path d="M62 74 L74 76 M86 76 L98 74" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="69" cy="81" r="3.5" fill="#0F172A"/>
+            <circle cx="91" cy="81" r="3.5" fill="#0F172A"/>
+            <!-- Smirk Pembully Handal -->
+            <path d="M70 97 Q82 101 92 93" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        farhan: `
+          <svg viewBox="0 0 160 180" class="w-full h-full bg-teal-900">
+            <rect width="160" height="180" fill="#134E4A"/>
+            <!-- Kaos Putih -->
+            <path d="M26 180 C26 134, 134 134, 134 180 Z" fill="#F8FAFC"/>
+            <rect x="69" y="106" width="22" height="26" rx="8" fill="#C68642"/>
+            <ellipse cx="80" cy="83" rx="32" ry="34" fill="#D99B66"/>
+            <path d="M48 75 C52 43, 108 43, 112 75 C102 58, 58 58, 48 75 Z" fill="#0F172A"/>
+            <!-- Kacamata & Senyum Lebar -->
+            <rect x="58" y="75" width="18" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+            <rect x="84" y="75" width="18" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+            <line x1="76" y1="80" x2="84" y2="80" stroke="#0F172A" stroke-width="2.5"/>
+            <path d="M66 95 Q80 109 94 95 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          </svg>`
+      };
+      return avatars[id] || avatars.fajar;
+    }
+
+    /* Render 6 Kartu Member ke Grid */
+    function renderMembers() {
+      const grid = document.getElementById('members-grid');
+      grid.innerHTML = membersData.map((m, idx) => `
+        <div class="perspective-1000 h-[470px] sm:h-[490px]">
+          <div id="member-card-${m.id}" class="relative w-full h-full transform-style-3d">
+            
+            <!-- SISI DEPAN KARTU (Mirip Desain Canva Oval Frame + Coretan) -->
+            <div class="backface-hidden absolute inset-0 bg-white/95 border-2 border-slate-900 rounded-3xl p-5 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] flex flex-col items-center justify-between">
+              
+              <!-- Nomor Urut & Tombol Flip -->
+              <div class="w-full flex items-center justify-between">
+                <span class="font-hand text-lg text-slate-400">#0${idx + 1} • ${m.name}</span>
+                <button onclick="flipMemberCard('${m.id}')" class="text-xs font-display font-bold bg-slate-100 hover:bg-amber-200 text-slate-900 px-3 py-1.5 rounded-full border border-slate-900 transition cursor-pointer flex items-center gap-1">
+                  <span>🔄</span>
+                  <span>Balik Kartu</span>
+                </button>
+              </div>
+
+              <!-- Frame Oval Foto Member -->
+              <div class="relative my-2">
+                ${m.hasPeaceDoodle ? `
+                  <!-- Doodle Tangan Peace Sign di kanan atas Farhan persis screenshot -->
+                  <svg class="w-12 h-14 absolute -top-5 -right-3 z-20 drop-shadow-sm animate-float" viewBox="0 0 64 76" fill="none">
+                    <path d="M22 42 L14 14 C13 10, 19 8, 21 13 L29 36 L37 12 C39 7, 45 9, 44 14 L36 42 C45 43, 50 50, 48 59 C46 68, 37 72, 28 71 C19 70, 14 63, 15 53 C16 47, 19 43, 22 42 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M24 52 Q31 55 38 51" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                ` : ''}
+
+                <div class="w-36 h-44 sm:w-40 sm:h-48 oval-portrait overflow-hidden relative shadow-md bg-slate-100" style="border: 5px solid ${m.borderColor};">
+                  <!-- Coba muat foto lokal jika tersedia, jika tidak pakai ilustrasi SVG kustom -->
+                  <img src="${m.photoFile}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <div style="display:none;" class="w-full h-full">
+                    ${getCustomAvatarSVG(m.id)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Julukan & Deskripsi Tulisan Tangan -->
+              <div class="text-center space-y-1.5 px-1 flex-1 flex flex-col justify-center">
+                <h3 class="font-hand font-bold text-2xl sm:text-3xl leading-none tracking-wide" style="color: ${m.borderColor};">
+                  ${m.nickname}
+                </h3>
+                <p class="font-hand text-base sm:text-lg text-slate-700 leading-snug line-clamp-5">
+                  ${m.desc}
+                </p>
+              </div>
+
+              <!-- Tombol Reaksi Candaan -->
+              <button onclick="triggerMemberAction('${m.id}')" class="w-full mt-2 bg-slate-50 hover:bg-amber-100 active:scale-95 text-slate-900 font-display font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl border-2 border-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>${m.actionEmoji}</span>
+                <span>${m.actionLabel}</span>
+              </button>
+            </div>
+
+            <!-- SISI BELAKANG KARTU (Fakta Rahasia / Dosa Sirkel) -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-amber-50 border-2 border-slate-900 rounded-3xl p-6 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full border font-display font-bold text-xs ${m.bgBadge}">
+                  ${m.name.toUpperCase()}
+                </span>
+                <button onclick="flipMemberCard('${m.id}')" class="text-xs font-display font-bold bg-white hover:bg-slate-100 text-slate-900 px-3 py-1.5 rounded-full border border-slate-900 transition cursor-pointer">
+                  ↩️ Kembali
+                </button>
+              </div>
+
+              <div class="my-auto text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-white border-2 border-slate-900 flex items-center justify-center text-3xl shadow-sm">
+                  ${m.actionEmoji}
+                </div>
+                <h4 class="font-display font-bold text-2xl text-slate-900">
+                  ${m.secretTitle}
+                </h4>
+                <div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-4">
+                  <p class="font-hand text-xl text-slate-700 leading-relaxed">
+                    "${m.secretFact}"
+                  </p>
+                </div>
+              </div>
+
+              <button onclick="triggerMemberAction('${m.id}')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-display font-semibold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>${m.actionEmoji}</span>
+                <span>${m.actionLabel} Sekarang</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipMemberCard(id) {
+      const card = document.getElementById(`member-card-${id}`);
+      if (card) {
+        card.classList.toggle('rotate-y-180');
+        playPopSound(520);
+      }
+    }
+
+    function triggerMemberAction(id) {
+      const member = membersData.find(m => m.id === id);
+      if (!member) return;
+      showToast(member.actionResponse, member.actionEmoji);
+      playPopSound(660);
+      if (id === 'farhan') {
+        triggerLontongRain(15);
+      }
+    }
+
+    /* -----------------------------------------------------------
+       2. PEMBUKA INTERAKTIF: RACIK LONTONG SAYUR
+       ----------------------------------------------------------- */
+    const addedIngredients = new Set();
+    const ingredientQuips = {
+      lontong: '🍙 Lontong masuk! Karbo wajib buat pejuang kuliah pagi sejak Semester 2!',
+      kuah: '🥥 Sayur Labu & Santan dituang! Kuah hangat yang nyatuin 6 kepala beda sifat!',
+      telur: '🥚 Telur Balado mendarat! Protein ekstra biar Fajar kuat nyatet sampai titik koma PPT!',
+      kerupuk: '🍘 Kerupuk renyah ditambahkan! Biar tongkrongan gak kriuk sendirian pas dosen nanya!',
+      sambal: '🌶️ Sambal masuk! Pedesnya pas banget, mirip komentar pedes tapi perhatian dari Aris!'
+    };
+
+    function addIngredient(key) {
+      if (addedIngredients.has(key)) {
+        showToast('Bahan ini udah masuk ke mangkuk, tinggal tambah yang lain!', '🍲');
+        return;
+      }
+
+      addedIngredients.add(key);
+      playPopSound(440 + addedIngredients.size * 70);
+
+      // Tampilkan layer SVG
+      const svgLayer = document.getElementById(`ing-${key}`);
+      if (svgLayer) {
+        svgLayer.classList.remove('opacity-0', 'scale-90');
+        svgLayer.classList.add('opacity-100', 'scale-100');
+      }
+
+      // Tandai tombol sudah dipilih
+      const btn = document.getElementById(`btn-${key}`);
+      if (btn) {
+        btn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50');
+        btn.innerHTML += `<span class="text-[11px] font-bold text-emerald-700">✓ Masuk</span>`;
+      }
+
+      // Update balon candaan
+      const quipEl = document.getElementById('ingredient-quip');
+      quipEl.textContent = ingredientQuips[key];
+
+      // Cek apakah 5 bahan sudah lengkap
+      const count = addedIngredients.size;
+      const serveBtn = document.getElementById('serve-btn');
+      const serveText = document.getElementById('serve-btn-text');
+      const serveIcon = document.getElementById('serve-btn-icon');
+
+      if (count < 5) {
+        serveText.textContent = `Sajikan Kenangan! (${count}/5 Bahan)`;
+      } else {
+        // Munculkan uap panas di SVG
+        document.getElementById('bowl-steam').classList.remove('opacity-0');
+        serveBtn.disabled = false;
+        serveBtn.classList.remove('bg-slate-200', 'text-slate-400', 'cursor-not-allowed');
+        serveBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-600', 'text-white', 'shadow-[5px_5px_0px_0px_rgba(30,41,59,1)]', 'cursor-pointer', 'animate-bounce');
+        serveIcon.textContent = '🍲';
+        serveText.textContent = 'Sajikan Kenangan Sekarang!';
+        quipEl.textContent = '🎉 Sempurna! Lontong Sayur Semester 2 siap disantap bareng!';
+      }
+    }
+
+    function serveMemories(skipped = false) {
+      if (!skipped && addedIngredients.size < 5) return;
+      playFanfareSound();
+      triggerLontongRain(35);
+      showToast('Selamat datang di arsip kenangan Lontong Sayur! 🍲✨', '🎉');
+      document.getElementById('scrapbook-main').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------
+       3. MESIN GACHA MOMEN & INSIDE JOKES
+       ----------------------------------------------------------- */
+    const gachaMoments = [
+      {
+        code: '#MEMORI-01',
+        tag: 'LEGENDARY ORIGIN',
+        emoji: '📱🍲',
+        title: 'Story Lontong Sayur Pagi Farhan',
+        desc: 'Jam 7 pagi grup masih sepi, eh Farhan udah upload foto semangkuk lontong sayur. Dari kebiasaan receh ini sejak Semester 2, nama geng kita resmi lahir!',
+        actor: 'Tokoh Utama: Farhan (Kentung)'
+      },
+      {
+        code: '#MEMORI-02',
+        tag: 'KULINER WAJIB',
+        emoji: '🥟🎤',
+        title: 'Tragedi & Obsesi Siomay Alhur Radit',
+        desc: 'Lagi diskusi serius nyari tempat makan, tiba-tiba Radit ngeluarin jurus pick me-nya sambil nyanyi lagu Dewa 19 dan tetap maksa belok ke Siomay Alhur.',
+        actor: 'Tokoh Utama: Radit (Vokalis Zpick Me)'
+      },
+      {
+        code: '#MEMORI-03',
+        tag: 'ROADTRIP SIRKEL',
+        emoji: '🚗💨',
+        title: 'Mobil Kapten Hamdan Menuju Bandung',
+        desc: 'Kapten Hamdan pegang setir dengan penuh wibawa, sementara penumpang di belakang sibuk ngemil, nyanyi fals, dan tidur pulas sampai tujuan!',
+        actor: 'Tokoh Utama: Hamdan (Supir Pribadi)'
+      },
+      {
+        code: '#MEMORI-04',
+        tag: 'PEJUANG AKADEMIK',
+        emoji: '📝🍩',
+        title: 'Sesi Notulen Full-Text PPT Fajar',
+        desc: 'Dosen belum selesai ngomong, pulpen Fajar udah ngebul nyatet semua isi slide PPT. Begitu disogok donat, langsung senyum lebar seketika!',
+        actor: 'Tokoh Utama: Fajar (Common Ancestor)'
+      },
+      {
+        code: '#MEMORI-05',
+        tag: 'BANK SENTRAL',
+        emoji: '🧭❤️',
+        title: 'Navigasi Sat-Set & Curhat Asmara Aris',
+        desc: 'Di jalan jadi Google Maps manusia paling akurat, pas nongkrong berubah jadi tempat penitipan rahasia asmara sambil sesekali nge-roasting satu sirkel.',
+        actor: 'Tokoh Utama: Aris (Pembully Handal)'
+      },
+      {
+        code: '#MEMORI-06',
+        tag: 'EKSPEDISI KAMPUS',
+        emoji: '🌿🍛',
+        title: 'Ekspedisi Bioditversity & Cek Logistik Yuda',
+        desc: 'Yuda paling semangat ngajak eksplorasi tempat baru atau ngebedah drama kampus dari A sampai Z—dengan satu syarat mutlak: urusan perut aman!',
+        actor: 'Tokoh Utama: Yuda (Bioditversity)'
+      },
+      {
+        code: '#MEMORI-07',
+        tag: 'NOSTALGIA SMT 2',
+        emoji: '🎓🤍',
+        title: 'Awal Mula 6 Kepala Jadi Satu Meja',
+        desc: 'Inget gak pas Semester 2 kita masih canggung kenalan? Sekarang malah hafal luar kepala kebiasaan aneh masing-masing!',
+        actor: 'Tokoh Utama: Fajar, Yuda, Radit, Hamdan, Aris, Farhan'
+      }
+    ];
+
+    let currentGacha = null;
+    let isSpinning = false;
+
+    function spinGacha() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const display = document.getElementById('gacha-display');
+      const emojiEl = document.getElementById('gacha-emoji');
+      const titleEl = document.getElementById('gacha-title');
+      const descEl = document.getElementById('gacha-desc');
+      const tagEl = document.getElementById('gacha-tag');
+      const codeEl = document.getElementById('gacha-code');
+      const actorEl = document.getElementById('gacha-actor');
+      const copyBtn = document.getElementById('copy-gacha-btn');
+
+      display.classList.add('animate-shake');
+      copyBtn.classList.add('hidden');
+
+      const spinEmojis = ['🍲', '🍩', '🥟', '🚗', '🎤', '🧭', '🌿'];
+      let ticks = 0;
+      const interval = setInterval(() => {
+        emojiEl.textContent = spinEmojis[ticks % spinEmojis.length];
+        titleEl.textContent = 'Mengacak Arsip Semester 2...';
+        playPopSound(350 + ticks * 40);
+        ticks++;
+        if (ticks > 10) {
+          clearInterval(interval);
+          display.classList.remove('animate-shake');
+          
+          // Pilih momen berbeda dari sebelumnya
+          let nextMoment;
+          do {
+            nextMoment = gachaMoments[Math.floor(Math.random() * gachaMoments.length)];
+          } while (currentGacha && nextMoment.code === currentGacha.code);
+
+          currentGacha = nextMoment;
+          emojiEl.textContent = nextMoment.emoji;
+          titleEl.textContent = nextMoment.title;
+          descEl.textContent = nextMoment.desc;
+          tagEl.textContent = `✨ ${nextMoment.tag}`;
+          codeEl.textContent = nextMoment.code;
+          actorEl.textContent = nextMoment.actor;
+          copyBtn.classList.remove('hidden');
+          playPopSound(740);
+          isSpinning = false;
+        }
+      }, 65);
+    }
+
+    function copyCurrentGacha() {
+      if (!currentGacha) return;
+      const textToCopy = `${currentGacha.emoji} ${currentGacha.title} (${currentGacha.code})\n"${currentGacha.desc}"\n— Our Memories: Lontong Sayur`;
+      
+      // Menggunakan textarea + execCommand sesuai kompatibilitas iframe
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Momen berhasil disalin! Tinggal paste ke grup WA sirkel 📋', '✅');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis, coba blok teksnya ya!', '⚠️');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* -----------------------------------------------------------
+       4. KUIS MINI: SEBERAPA KENAL KAMU SAMA LONTONG SAYUR?
+       ----------------------------------------------------------- */
+    const quizQuestions = [
+      {
+        q: '1. Kenapa sih nama sirkel kita "Lontong Sayur" sejak ketemu di Semester 2?',
+        options: [
+          'Karena dosen Pancasila jualan lontong sayur',
+          'Karena Farhan tiap pagi rajin upload story lontong sayur',
+          'Karena Hamdan pernah tumpahin kuah santan di mobil',
+          'Karena tugas pertama kita bikin makalah lontong sayur'
+        ],
+        correct: 1,
+        explanation: 'Betul! Si bontot Farhan (Kentung) tiap pagi upload story sarapan lontong sayur sampai melekat jadi nama geng!'
+      },
+      {
+        q: '2. Siapa member yang catatannya penuh sampai slide PPT pun dicatet, tapi mood-nya langsung naik cuma gara-gara donat?',
+        options: [
+          'Fajar (Common Ancestor)',
+          'Yuda (Bioditversity)',
+          'Aris (Pembully Handal)',
+          'Radit (Vokalis Zpick Me)'
+        ],
+        correct: 0,
+        explanation: 'Tepat! Fajar alias Bahlil versi notulen — kasih donat satu biji langsung ceria lagi!'
+      },
+      {
+        q: '3. Kalau lagi nongkrong, siapa yang hafal semua lirik Dewa 19, suka pick me, dan penggemar garis keras Siomay Alhur?',
+        options: [
+          'Hamdan',
+          'Farhan',
+          'Radit',
+          'Yuda'
+        ],
+        correct: 2,
+        explanation: 'Bener banget! Radit si Vokalis Zpick Me tidak pernah jauh dari lagu Dewa dan Siomay Alhur!'
+      },
+      {
+        q: '4. Siapa "Abang Nomor 1 + Sopir Pribadi gratis" dari Bandung yang megang kunci mobil sekaligus kunci hati?',
+        options: [
+          'Aris',
+          'Hamdan',
+          'Fajar',
+          'Farhan'
+        ],
+        correct: 1,
+        explanation: 'Hidup Kapten Hamdan! Bintang sirkel dari Bandung yang selalu siap nganterin ke mana aja!'
+      },
+      {
+        q: '5. Siapa si Abang Jawa yang dijuluki "Pembully Handal", paling concern, navigator sat-set, sekaligus bank sentral simpenan asmara?',
+        options: [
+          'Yuda',
+          'Radit',
+          'Aris',
+          'Fajar'
+        ],
+        correct: 2,
+        explanation: 'Akurat 100%! Aris memang mulutnya pedes, tapi hatinya paling perhatian kayak abang kedua!'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const item = quizQuestions[currentQuizIdx];
+      quizAnswered = false;
+
+      document.getElementById('quiz-progress-text').textContent = `Pertanyaan ${currentQuizIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = item.q;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.add('hidden');
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = item.options.map((opt, i) => `
+        <button onclick="selectQuizOption(${i})" id="quiz-opt-${i}" class="text-left bg-white hover:bg-amber-50 border-2 border-slate-900 rounded-xl p-4 font-sans font-medium text-sm sm:text-base text-slate-800 transition-all cursor-pointer shadow-[3px_3px_0px_0px_rgba(30,41,59,1)] active:translate-y-0.5">
+          <span class="font-display font-bold mr-1.5 text-slate-500">${String.fromCharCode(65 + i)}.</span> ${opt}
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizQuestions[currentQuizIdx];
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const isCorrect = selectedIdx === item.correct;
+
+      // Highlight tombol
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`quiz-opt-${i}`);
+        btn.classList.remove('hover:bg-amber-50', 'cursor-pointer');
+        if (i === item.correct) {
+          btn.classList.add('bg-emerald-100', 'border-emerald-700', 'text-emerald-950');
+        } else if (i === selectedIdx && !isCorrect) {
+          btn.classList.add('bg-rose-100', 'border-rose-700', 'text-rose-950');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      if (isCorrect) {
+        quizScore++;
+        playPopSound(680);
+        feedbackEl.className = 'p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-hand text-xl space-y-2';
+      } else {
+        playPopSound(260);
+        feedbackEl.className = 'p-4 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-950 font-hand text-xl space-y-2';
+      }
+
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+      const isLast = currentQuizIdx === quizQuestions.length - 1;
+
+      feedbackEl.innerHTML = `
+        <p>${isCorrect ? '✅ Mantap!' : '❌ Waduh meleset!'} ${item.explanation}</p>
+        <button onclick="${isLast ? 'showQuizResult()' : 'nextQuizQuestion()'}" class="mt-2 bg-slate-900 hover:bg-slate-800 text-white font-display text-sm px-5 py-2 rounded-xl cursor-pointer transition">
+          ${isLast ? 'Lihat Hasil & Gelar Sirkel 🏆' : 'Lanjut Soal Berikutnya →'}
+        </button>
+      `;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIdx++;
+      renderQuizQuestion();
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-question-box').classList.add('hidden');
+      const resultBox = document.getElementById('quiz-result-box');
+      resultBox.classList.remove('hidden');
+
+      const emojiEl = document.getElementById('quiz-result-emoji');
+      const rankEl = document.getElementById('quiz-result-rank');
+      const titleEl = document.getElementById('quiz-result-title');
+      const descEl = document.getElementById('quiz-result-desc');
+
+      titleEl.textContent = `Skor Akhir Kamu: ${quizScore} dari ${quizQuestions.length}`;
+
+      if (quizScore === 5) {
+        emojiEl.textContent = '👑🍲';
+        rankEl.textContent = 'GELAR: SESEPUH LONTONG SAYUR';
+        descEl.textContent = 'Sempurna! Kamu hafal luar kepala semua kelakuan Fajar, Yuda, Radit, Hamdan, Aris, dan Farhan. Berhak dapet traktiran kerupuk double!';
+        triggerLontongRain(25);
+      } else if (quizScore >= 3) {
+        emojiEl.textContent = '😎🥄';
+        rankEl.textContent = 'GELAR: MEMBER AKTIF WARUNG PAGI';
+        descEl.textContent = 'Lumayan banget! Kamu beneran anak nongkrong Semester 2, cuma perlu lebih sering dengerin curhatan Aris dan nyanyian Radit biar dapet nilai 100!';
+      } else {
+        emojiEl.textContent = '🕵️‍♂️❓';
+        rankEl.textContent = 'GELAR: PENYUSUP KELAS SEBELAH';
+        descEl.textContent = 'Waduh, kayaknya kamu jarang ikut kumpul pagi nih! Coba balik lagi ke atas dan baca ulang kartu profil 6 member ya!';
+      }
+    }
+
+    function resetQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      document.getElementById('quiz-question-box').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    /* -----------------------------------------------------------
+       5. AMPLOP BUKA SAAT KANGEN (Modal Surat Emosional)
+       ----------------------------------------------------------- */
+    const envelopesData = [
+      {
+        badge: 'AMPLOP #01 • PENYEMANGAT',
+        emoji: '📚✨',
+        title: 'Buat Kamu yang Lagi Capek Kuliah / Tugas Numpuk',
+        body: 'Inget gak dulu waktu Semester 2 kita pusing bareng ngadepin tugas, tapi ujung-ujungnya tetap bisa ketawa gara-gara hal receh?\n\nKalau hari ini kepala rasanya penuh banget, tarik napas dulu. Kamu gak berjuang sendirian. Masih ada 5 kepala lain di Lontong Sayur yang selalu doain langkahmu lancar. Jangan lupa makan—minimal beli donat kayak Fajar biar mood naik lagi!',
+        sign: '— Peluk hangat dari 6 Sekawan Lontong Sayur'
+      },
+      {
+        badge: 'AMPLOP #02 • NOSTALGIA PERJALANAN',
+        emoji: '🚗💨',
+        title: 'Kangen Nongkrong & Naik Mobil Kapten Hamdan',
+        body: 'Salah satu hal terbaik dari kita adalah perjalanan yang gak pernah garing. Dari jok depan sampai jok belakang, selalu ada aja bahan ketawaan: Aris yang sat-set ngarahin jalan, Radit yang konser Dewa 19, Yuda yang sibuk nyari tempat makan, sampai Farhan yang siap ngabisin logistik.\n\nSemoga sejauh apa pun nanti rute hidup masing-masing, kita selalu punya waktu buat parkir bareng di satu meja yang sama lagi.',
+        sign: '— Penumpang Setia Kapten Hamdan'
+      },
+      {
+        badge: 'AMPLOP #03 • WALAU BEDA JALAN',
+        emoji: '🤍🌱',
+        title: 'Kangen Ketawa Bareng Walau Punya Kesibukan & Jalan Baru',
+        body: 'Waktu jalan cepet banget sejak pertama kali kita kenal di Semester 2. Sekarang masing-masing mulai punya kesibukan baru, target baru, bahkan ada yang melangkah menempuh jalan baru seperti Aris, sementara yang lain lanjut berjuang di jalurnya masing-masing.\n\nBeda kesibukan bukan berarti menjauh. Kapan pun kalian butuh tempat pulang buat sekadar cerita tanpa dihakimi (paling cuma di-bully dikit sama Aris wkwk), grup ini selalu terbuka lebar.',
+        sign: '— Fajar, Yuda, Radit, Hamdan, Aris & Farhan'
+      },
+      {
+        badge: 'AMPLOP #04 • SUMPAH SARAPAN PAGI',
+        emoji: '🍲✌️',
+        title: 'Tiap Pagi Pas Lihat Lontong Sayur',
+        body: 'Setiap kali kalian lewat tukang sarapan pagi dan lihat seporsi Lontong Sayur, ingetlah bahwa persahabatan kita dimulai dari hal sesederhana story pagi Farhan.\n\nGak perlu momen mewah buat bahagia—cukup ada teman yang tulus, cerita yang gak ada habisnya, dan tawa yang selalu bikin kangen. Sehat dan sukses terus ya buat kita semua!',
+        sign: '— Kentung & Tim Sarapan Pagi'
+      }
+    ];
+
+    function openEnvelope(idx) {
+      const data = envelopesData[idx];
+      if (!data) return;
+
+      document.getElementById('modal-env-badge').textContent = data.badge;
+      document.getElementById('modal-env-emoji').textContent = data.emoji;
+      document.getElementById('modal-env-title').textContent = data.title;
+      document.getElementById('modal-env-body').textContent = data.body;
+      document.getElementById('modal-env-sign').textContent = data.sign;
+
+      const modal = document.getElementById('envelope-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playPopSound(580);
+    }
+
+    function closeEnvelopeModal() {
+      const modal = document.getElementById('envelope-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Tutup modal jika klik di luar box
+    document.getElementById('envelope-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeEnvelopeModal();
+      }
+    });
+
+    /* -----------------------------------------------------------
+       6. DINDING STICKY NOTES (GUESTBOOK DENGAN LOCALSTORAGE)
+       ----------------------------------------------------------- */
+    const STORAGE_KEY = 'lontong_sayur_sticky_notes_v1';
+    const defaultNotes = [
+      {
+        author: 'Farhan (Kentung)',
+        message: 'Makasih udah mau nerima si bontot ini sejak semester 2! Jangan lupa sarapan lontong sayur biar kuat menjalani hari 🍲✌️',
+        color: 'bg-teal-100 border-teal-400',
+        rotate: '-rotate-1'
+      },
+      {
+        author: 'Hamdan (Supir Pribadi)',
+        message: 'Kapan pun butuh tebengan atau mau gas ke Bandung lagi, kabari aja! Sukses terus buat kita semua bro-broku 🚗💨',
+        color: 'bg-sky-100 border-sky-400',
+        rotate: 'rotate-1'
+      },
+      {
+        author: 'Aris (Pembully Handal)',
+        message: 'Walau gue sering nge-bully kalian, aslinya gue bangga banget punya sirkel kayak kalian. Jaga diri baik-baik ya!',
+        color: 'bg-rose-100 border-rose-400',
+        rotate: '-rotate-1'
+      },
+      {
+        author: 'Fajar (Common Ancestor)',
+        message: 'Catatan kuliah boleh penuh, tapi kenangan bareng kalian gak bakal pernah cukup ditulis di satu buku. Jangan lupa donatnya! 🍩',
+        color: 'bg-emerald-100 border-emerald-400',
+        rotate: 'rotate-1'
+      },
+      {
+        author: 'Yuda (Bioditversity)',
+        message: 'Dari semua spesies temen di kampus, kalian berlima yang paling langka dan paling seru diajak eksplorasi bareng! 🌿',
+        color: 'bg-amber-100 border-amber-400',
+        rotate: '-rotate-1'
+      },
+      {
+        author: 'Radit (Vokalis Zpick Me)',
+        message: 'Separuh nafasku terbang bersama Lontong Sayur~ Ditunggu traktiran Siomay Alhur berikutnya! 🎤🥟',
+        color: 'bg-slate-100 border-slate-400',
+        rotate: 'rotate-1'
+      }
+    ];
+
+    const noteColors = [
+      'bg-amber-100 border-amber-400',
+      'bg-emerald-100 border-emerald-400',
+      'bg-sky-100 border-sky-400',
+      'bg-rose-100 border-rose-400',
+      'bg-teal-100 border-teal-400',
+      'bg-yellow-100 border-yellow-400'
+    ];
+
+    function loadStickyNotes() {
+      let notes = defaultNotes;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            notes = parsed;
+          }
+        }
+      } catch (e) {
+        // Fallback ke defaultNotes jika storage diblokir
+      }
+
+      const board = document.getElementById('sticky-notes-board');
+      board.innerHTML = notes.map((n) => `
+        <div class="${n.color} border-2 rounded-2xl p-4 shadow-sm ${n.rotate || ''} hover:rotate-0 transition-transform relative">
+          <div class="w-3 h-3 rounded-full bg-slate-800/30 mx-auto mb-2"></div>
+          <p class="font-hand text-xl text-slate-800 leading-snug mb-3">"${escapeHTML(n.message)}"</p>
+          <div class="text-right font-display font-bold text-xs text-slate-700">
+            — ${escapeHTML(n.author)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addStickyNote(event) {
+      event.preventDefault();
+      const authorEl = document.getElementById('note-author');
+      const msgEl = document.getElementById('note-message');
+      const message = msgEl.value.trim();
+      if (!message) return;
+
+      let notes = [...defaultNotes];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          notes = JSON.parse(saved);
+        }
+      } catch (e) {}
+
+      const randomColor = noteColors[Math.floor(Math.random() * noteColors.length)];
+      const randomRotate = Math.random() > 0.5 ? 'rotate-1' : '-rotate-1';
+
+      notes.unshift({
+        author: authorEl.value,
+        message: message,
+        color: randomColor,
+        rotate: randomRotate
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      } catch (e) {}
+
+      msgEl.value = '';
+      loadStickyNotes();
+      playPopSound(620);
+      showToast('Pesan kamu berhasil ditempel di papan kenangan! 📌', '💌');
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, function(m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[m];
+      });
+    }
+
+    /* -----------------------------------------------------------
+       7. EFEK VISUAL (HUJAN EMOJI & TOAST) + WEB AUDIO SYNTH
+       ----------------------------------------------------------- */
+    function triggerLontongRain(count = 24) {
+      const emojis = ['🍲', '🍙', '🥚', '🍘', '🌶️', '🍩', '🥟', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'falling-emoji';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${Math.random() * 96}vw`;
+        el.style.fontSize = `${22 + Math.random() * 22}px`;
+        el.style.animationDuration = `${2.2 + Math.random() * 2.5}s`;
+        el.style.animationDelay = `${Math.random() * 0.6}s`;
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 5200);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(text, icon = '🍲') {
+      const box = document.getElementById('toast-box');
+      const textEl = document.getElementById('toast-text');
+      box.querySelector('span:first-child').textContent = icon;
+      textEl.textContent = text;
+
+      box.classList.remove('opacity-0', '-translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    /* Web Audio API: Efek Suara Klik & Melodi Nostalgia Hangat (Tanpa URL Eksternal) */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playPopSound(freq = 520) {
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + 0.09);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.11);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    function playFanfareSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+      notes.forEach((freq, i) => {
+        setTimeout(() => playPopSound(freq), i * 110);
+      });
+    }
+
+    function toggleNostalgiaMusic() {
+      const btn = document.getElementById('music-toggle-btn');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+
+      if (isMusicPlaying) {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        icon.textContent = '🎵';
+        label.textContent = 'Putar Backsound';
+        btn.classList.remove('bg-amber-200');
+        return;
+      }
+
+      initAudio();
+      isMusicPlaying = true;
+      icon.textContent = '🎶';
+      label.textContent = 'Backsound Nyala';
+      btn.classList.add('bg-amber-200');
+      showToast('Memutar melodi nostalgia Semester 2... 🎶', '🎧');
+
+      // Melodi lo-fi hangat sederhana (C Major / F Major arpeggio)
+      const melody = [
+        261.63, 329.63, 392.00, 493.88, // Cmaj7
+        349.23, 440.00, 523.25, 659.25, // Fmaj7
+        293.66, 349.23, 440.00, 523.25, // Dm7
+        392.00, 493.88, 587.33, 659.25  // G6
+      ];
+      let step = 0;
+
+      const playNote = () => {
+        if (!isMusicPlaying) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          const freq = melody[step % melody.length];
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.65);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.68);
+          step++;
+        } catch (e) {}
+      };
+
+      playNote();
+      musicInterval = setInterval(playNote, 580);
+    }
+
+    /* Inisialisasi Halaman Saat Dimuat */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMembers();
+      renderQuizQuestion();
+      loadStickyNotes();
+    });
+  </script>
+</body>
+</html>
